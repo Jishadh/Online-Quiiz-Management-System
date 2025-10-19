@@ -2,9 +2,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.net.URL;
 
-import static java.awt.Font.*;
-import static javax.swing.SwingConstants.*;
-
 public class AdminLogin extends JFrame {
     JTextField userField;
     JPasswordField passField;
@@ -21,8 +18,6 @@ public class AdminLogin extends JFrame {
         if (iconURL != null) {
             ImageIcon image = new ImageIcon(iconURL);
             setIconImage(image.getImage());
-        } else {
-            System.err.println("Icon image not found in the same package as the class!");
         }
 
         JLabel userLabel = new JLabel("Username:");
@@ -49,6 +44,16 @@ public class AdminLogin extends JFrame {
         loginBtn.setBounds(225, 220, 80, 30);
         loginBtn.setBackground(new Color(0xfae291));
         add(loginBtn);
+
+        JButton backBtn = new JButton("Back");
+        backBtn.setBounds(225, 250, 80, 30);
+        backBtn.setBackground(new Color(0xfae291));
+        add(backBtn);
+
+        backBtn.addActionListener(e -> {
+            dispose();
+            new MainApp();
+        });
 
         loginBtn.addActionListener(e -> {
             String user = userField.getText();
